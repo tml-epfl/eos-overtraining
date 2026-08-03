@@ -1,0 +1,44 @@
+method: grid
+program: train_llm_minimal_1gpu_w_sae.py
+parameters:
+    dataset:
+        values: [hh, tulu]
+    base_repo:
+        value: allenai/OLMo-2-0425-1B
+    revision:
+        values:
+            - "stage1-step20000-tokens42B"
+            - "stage1-step390000-tokens818B"
+            - "stage1-step770000-tokens1615B"
+            - "stage1-step1150000-tokens2412B"
+            - "stage1-step1530000-tokens3209B"
+            - "stage1-step1907359-tokens4001B"
+    eval_steps:
+        value: 100
+    learning_rate:
+        values: [1e-6, 5e-6, 1e-5, 5e-5, 1e-4, 3e-4]
+    num_training_steps:
+        value: 500
+    save_in_the_end:
+        value: false
+    scheduler_type:
+        value: constant_with_warmup
+    batch_size:
+        value: 16
+    gradient_accumulation_steps:
+        value: 16
+    output_dir:
+        value: .
+    sae_callback:
+        value: false
+    repr_diff_layers:
+        value: [3, 7, 10, 14]
+
+project: eos-overtraining
+name: colm-developmental-olmo2-1b
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

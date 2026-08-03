@@ -1,0 +1,38 @@
+method: grid
+program: estimate_sharpness_minimal.py
+parameters:
+    base_repo:
+        values:
+            - data/smollm3/flat-only/checkpoint-200
+            - data/smollm3/flat-only/checkpoint-400
+            - data/smollm3/flat-only/checkpoint-600
+            - data/smollm3/flat-only/checkpoint-800
+            - data/smollm3/flat-only/checkpoint-1000
+            - data/smollm3/flat-only/checkpoint-1200
+            - data/smollm3/flat-only/checkpoint-1400
+            - data/smollm3/flat-only/checkpoint-1600
+            - data/smollm3/flat-only/checkpoint-1800
+            - data/smollm3/flat-only/checkpoint-2000
+            - data/smollm3/flat-then-decay/checkpoint-200
+            - data/smollm3/flat-then-decay/checkpoint-400
+            - data/smollm3/flat-then-decay/checkpoint-600
+            - data/smollm3/flat-then-decay/checkpoint-800
+            - data/smollm3/flat-then-decay/checkpoint-1000
+            - data/smollm3/flat-then-decay/checkpoint-1200
+            - data/smollm3/flat-then-decay/checkpoint-1400
+            - data/smollm3/flat-then-decay/checkpoint-1600
+            - data/smollm3/flat-then-decay/checkpoint-1800
+            - data/smollm3/flat-then-decay/checkpoint-2000
+    dataset.num_samples:
+        value: 4096
+    dataset.batch_size:
+        value: 4
+
+project: eos-overtraining
+name: rebuttal-sharpness-final
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

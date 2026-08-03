@@ -1,0 +1,22 @@
+defaults:
+  - training_minimal
+
+# SAE diffing callback
+sae_callback: true
+sae_repo: "google/gemma-scope-2-1b-pt"
+sae_layers: [7, 13, 17, 22]
+sae_width: "16k"
+sae_l0: "medium"
+sae_n_samples: 256        # number of pile-10k samples for SAE eval
+sae_max_seq_len: 128
+sae_eval_batch_size: 32   # batch size for SAE forward passes (both models in VRAM)
+sae_chunk_size: 2048      # SAE encoder chunk size (reduce if OOM)
+
+# Repr-diff callback (CKA, principal angles, effective rank)
+repr_diff_callback: true
+repr_diff_layers: [7, 13, 17, 22]
+repr_diff_n_samples: 256
+repr_diff_max_seq_len: 128
+repr_diff_batch_size: 32
+repr_diff_k_pca: 32        # number of PCA components for principal angles
+repr_diff_max_tokens: 8192 # max tokens collected per layer for metric computation

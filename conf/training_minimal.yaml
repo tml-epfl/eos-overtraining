@@ -1,0 +1,48 @@
+# Model configuration
+base_repo: null
+revision: main
+
+
+# Dataset
+dataset: hh
+
+# Training configuration
+max_length: 512
+num_training_steps: 500
+output_dir: null
+batch_size: 16
+lm_eval_batch_size: null  # defaults to batch_size if not set
+gradient_accumulation_steps: 16
+learning_rate: 5e-5
+weight_decay: 0.0
+adam_beta1: 0.9
+adam_beta2: 0.999
+optimizer: adamw_torch_fused
+sgd_momentum: 0.0
+max_grad_norm: 1.0
+save_steps: null
+eval_steps: null
+eval_on_start: true
+early_stopping_patience: null
+
+# evaluation configuration
+num_fewshot: 5
+eval_tasks: [arc_easy, arc_challenge, piqa, hellaswag, winogrande, sciq]
+
+# Learning rate scheduler
+warmup_steps: 20
+scheduler_type: "constant_with_warmup"
+lr_step_at: null      # step at which to drop LR (null = disabled)
+lr_step_factor: 0.1   # multiply LR by this factor at lr_step_at
+
+
+# Logging and saving
+logging_steps: 1
+save_in_the_end: false
+
+# Random seed
+seed: 0
+
+# Wandb
+use_wandb: true
+wandb_name: null

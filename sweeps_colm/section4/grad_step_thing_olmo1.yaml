@@ -1,0 +1,50 @@
+method: grid
+program: train_llm_minimal_1gpu_grads_orig_model.py
+parameters:
+    dataset:
+        value: hh
+    base_repo:
+        value: allenai/OLMo-1B-hf
+    revision:
+        values:
+          - step10000-tokens41B
+          - step117850-tokens494B
+          - step358000-tokens1501B
+          - step447000-tokens1874B
+          - step561250-tokens2353B
+          - step738000-tokens3094B
+    eval_steps:
+        value: 100
+    learning_rate:
+        values: [5e-5, 1e-4]
+    num_training_steps:
+        value: 500
+    batch_size:
+        value: 4
+    gradient_accumulation_steps:
+        value: 64
+    output_dir:
+        value: .
+    repr_diff_layers:
+        value: [3, 7, 10, 14]
+    grad_alignment_check_diff:
+        value: true
+    grad_alignment_fake_n_points:
+        value: 10
+    grad_alignment_fake_lr:
+        value: -1
+    grad_alignment_n_batches:
+        value: 128
+    grad_alignment_batch_size:
+        value: 2
+    grad_alignment_task_names:
+        value: []
+
+project: eos-overtraining
+name: colm-sec4-olmo1
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

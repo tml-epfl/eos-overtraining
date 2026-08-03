@@ -1,0 +1,38 @@
+method: grid
+program: train_llm_minimal_1gpu_w_sae.py
+parameters:
+    dataset:
+        values: [hh, tulu]
+    base_repo:
+        value: HuggingFaceTB/SmolLM3-3B-Base
+    eval_steps:
+        value: 500
+    learning_rate:
+        values: [1e-6, 5e-6, 1e-5, 5e-5, 1e-4]
+    num_training_steps:
+        value: 30000
+    save_in_the_end:
+        value: false
+    scheduler_type:
+        value: constant_with_warmup
+    early_stopping_patience:
+        value: 3
+    batch_size:
+        value: 2
+    gradient_accumulation_steps:
+        value: 128
+    output_dir:
+        value: data/colm/main/${base_repo}--${learning_rate}--${dataset}-2
+    sae_callback:
+        value: false
+    repr_diff_layers:
+        value: [8, 16, 24, 32]
+
+project: eos-overtraining
+name: colm-main-smollm-3
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

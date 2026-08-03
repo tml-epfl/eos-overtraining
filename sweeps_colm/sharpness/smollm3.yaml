@@ -1,0 +1,47 @@
+method: grid
+program: estimate_sharpness_minimal.py
+parameters:
+    revision:
+        values:
+            - stage1-step-40000
+            - stage1-step-240000
+            - stage1-step-480000
+            - stage1-step-680000
+            - stage1-step-920000
+            - stage1-step-1120000
+            - stage1-step-1360000
+            - stage1-step-1560000
+            - stage1-step-1800000
+            - stage1-step-2000000
+            - stage1-step-2240000
+            - stage1-step-2440000
+            - stage1-step-2600000
+            - stage1-step-2680000
+            - stage1-step-2880000
+            - stage1-step-3120000
+            - stage1-step-3200000
+            - stage1-step-3320000
+            - stage2-step-3560000
+            - stage2-step-3760000
+            - stage2-step-3800000
+            - stage2-step-4000000
+            - stage2-step-4200000
+            - stage3-step-4240000
+            - stage3-step-4360000
+            - stage3-step-4480000
+            - stage3-step-4520000
+            - stage3-step-4600000
+            - stage3-step-4720000
+    base_repo:
+        value: HuggingFaceTB/SmolLM3-3B-checkpoints
+    dataset.num_samples:
+        value: 4096
+
+project: eos-overtraining
+name: colm-sharpness-smollm
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

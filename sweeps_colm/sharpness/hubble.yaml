@@ -1,0 +1,47 @@
+method: grid
+program: estimate_sharpness_minimal.py
+parameters:
+    revision:
+        values:
+            - step10000
+            - step20000
+            - step28000
+            - step38000
+            - step48000
+            - step58000
+            - step66000
+            - step76000
+            - step80000
+            - step86000
+            - step96000
+            - step104000
+            - step112000
+            - step114000
+            - step124000
+            - step134000
+            - step144000
+            - step152000
+            - step162000
+            - step172000
+            - step174000
+            - step182000
+            - step190000
+            - step200000
+            - step206000
+            - step210000
+            - step220000
+            - step228000
+            - step238500
+    base_repo:
+        value: allegrolab/hubble-1b-500b_toks-standard-hf
+    dataset.num_samples:
+        value: 4096
+
+project: eos-overtraining
+name: colm-sharpness-hubble
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

@@ -1,0 +1,36 @@
+method: grid
+program: estimate_sharpness_minimal.py
+parameters:
+    revision:
+        values:
+            - step50000-tokens210B
+            - step200000-tokens840B
+            - step350000-tokens1470B
+            - step500000-tokens2100B
+            - step650000-tokens2730B
+            - step800000-tokens3360B
+            - step950000-tokens3990B
+            - step1194000-tokens5014B
+            - step1432000-tokens6014B
+            - step1700000-tokens7232B
+            - step1850000-tokens8492B
+            - step2000000-tokens9752B
+            - step2150000-tokens11012B
+            - step2300000-tokens12272B
+            - step2450000-tokens13532B
+            - step2600000-tokens14792B
+    base_repo:
+        value: swiss-ai/Apertus-8B-2509
+    dataset.num_samples:
+        value: 4096
+    dataset.batch_size:
+        value: 4
+
+project: eos-overtraining
+name: colm-sharpness-apertus
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

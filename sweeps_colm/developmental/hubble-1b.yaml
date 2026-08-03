@@ -1,0 +1,44 @@
+method: grid
+program: train_llm_minimal_1gpu_w_sae.py
+parameters:
+    dataset:
+        values: [hh, tulu]
+    base_repo:
+        value: allegrolab/hubble-1b-500b_toks-standard-hf
+    revision:
+        values:
+            - step80000
+            - step112000
+            - step144000
+            - step174000
+            - step206000
+            - step238500
+    eval_steps:
+        value: 100
+    learning_rate:
+        values: [1e-6, 5e-6, 1e-5, 5e-5, 1e-4, 3e-4]
+    num_training_steps:
+        value: 500
+    save_in_the_end:
+        value: false
+    scheduler_type:
+        value: constant_with_warmup
+    batch_size:
+        value: 16
+    gradient_accumulation_steps:
+        value: 16
+    output_dir:
+        value: .
+    sae_callback:
+        value: false
+    repr_diff_layers:
+        value: [3, 7, 10, 14]
+
+project: eos-overtraining
+name: colm-developmental-hubble-1b
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

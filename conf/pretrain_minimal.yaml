@@ -1,0 +1,68 @@
+# Partial (continued) pretraining of OLMo-2 1B on DCLM-baseline, HF-native.
+# Model weights come from the HF stage1 step-1000000 revision; the optimizer
+# (Adam moments + step) is warm-started from the local converted state.
+
+# Model
+base_repo: allenai/OLMo-2-0425-1B
+revision: stage1-step1000000-tokens2098B
+model_dtype: bfloat16              # bfloat16: trains in bf16, casts loaded Adam moments to bf16 (use flash_attention_2)
+                                   # float32: fp32 master weights + fp32 moments (use attn_implementation=sdpa)
+attn_implementation: flash_attention_2
+
+# Warm-start optimizer state (exp_avg / exp_avg_sq / step keyed by HF param name).
+# Ignored when init_from_run_checkpoint is set (moments come from that checkpoint instead).
+# null = start from fresh Adam moments. Warm-starting requires OLMo-2's released optimizer
+# state converted to a {HF param name: tensor} checkpoint; that conversion is not part of
+# this repo, so point this at your own converted file to reproduce the warm-started runs.
+optimizer_state_path: null
+
+# Start a NEW phase from a checkpoint produced by a previous run of this script
+# (path to a checkpoint-N dir). Loads that run's model weights + Adam moments, but
+# global_step and the LR schedule restart from 0, and the DCLM stream is fast-forwarded
+# past the tokens that run already consumed (so no data repeats). This requires the SAME
+# seed / shuffle_buffer_size / batch_size / dataloader_num_workers / world size as the
+# previous run for the skip to be exact.
+# null = start from base_repo@revision + optimizer_state_path instead.
+init_from_run_checkpoint: null
+
+# Dataset (streamed from HF, packed into fixed-length blocks)
+dataset_repo: mlfoundations/dclm-baseline-1.0-parquet
+# Pin the dataset repo commit (main as of 2024-07-19, unchanged since): an upstream update
+# would silently shift the deterministic stream and break fast-forward/resume alignment.
+dataset_revision: 817d6752765f6a41261085171dd546b104f60626
+dataset_split: train
+dataset_text_field: text
+shuffle_buffer_size: 10000
+
+# Training
+max_length: 4096
+output_dir: null
+batch_size: 8
+gradient_accumulation_steps: 16
+learning_rate: 0.0002653428869941181
+weight_decay: 0.1
+adam_beta1: 0.9
+adam_beta2: 0.95
+adam_eps: 1.0e-8
+max_grad_norm: 1.0
+gradient_checkpointing: true
+dataloader_num_workers: 0
+seed: 0
+
+# LR schedule (two options)
+#   linear:           linear decay from peak LR -> lr_final_fraction*peak over lr_decay_steps
+#   flat_then_linear: hold peak LR for lr_flat_steps, then the same linear decay over lr_decay_steps
+lr_schedule: linear                # linear | flat_then_linear
+lr_decay_steps: 500               # N
+lr_flat_steps: 0                   # K (only used by flat_then_linear)
+lr_final_fraction: 0.1             # decay target as a fraction of peak LR
+
+# Saving / logging
+save_steps: 100                    # C — save a checkpoint every C steps
+save_total_limit: null             # null = keep all checkpoints
+save_in_the_end: true
+logging_steps: 1
+
+# Wandb
+use_wandb: true
+wandb_name: null

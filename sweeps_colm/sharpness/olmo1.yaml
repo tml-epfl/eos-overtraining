@@ -1,0 +1,42 @@
+method: grid
+program: estimate_sharpness_minimal.py
+parameters:
+    revision:
+        values:
+            - step1000-tokens4B
+            - step10000-tokens41B
+            - step40000-tokens167B
+            - step63000-tokens264B
+            - step95000-tokens398B
+            - step117850-tokens494B
+            - step330000-tokens1383B
+            - step340000-tokens1425B
+            - step358000-tokens1501B
+            - step370000-tokens1551B
+            - step401000-tokens1681B
+            - step431000-tokens1807B
+            - step447000-tokens1874B
+            - step463000-tokens1941B
+            - step493000-tokens2067B
+            - step524000-tokens2197B
+            - step554000-tokens2322B
+            - step561250-tokens2353B
+            - step589000-tokens2469B
+            - step616000-tokens2582B
+            - step650000-tokens2725B
+            - step680000-tokens2851B
+            - step710000-tokens2976B
+            - step738000-tokens3094B
+    base_repo:
+        value: allenai/OLMo-1B-hf
+    dataset.num_samples:
+        value: 4096
+
+project: eos-overtraining
+name: colm-sharpness-olmo1
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

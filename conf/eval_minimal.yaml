@@ -1,0 +1,16 @@
+# Model path (local checkpoint or HuggingFace repo)
+model_path: null
+revision: null
+
+# Set to true for models trained with train_llm_minimal, false for pretrained
+apply_chat_template: false
+
+# Evaluation configuration
+batch_size: 16
+max_length: 512
+num_fewshot: 5
+eval_tasks: [arc_easy, arc_challenge, piqa, hellaswag, winogrande, sciq]
+
+output_path: null
+
+sft_dataset: null

@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# data
+results/
+outputs/
+data/
+# ...except the 5-shot eval requests used by the Section 4 gradient-alignment runs:
+# unlike the other data artifacts, no script in this repo regenerates it.
+!data/
+data/*
+!data/eval_examples_5shot_reformatted.json
+
+# VS Code
+.vscode/
+
+# wandb
+wandb/
+
+*.tar.gz
+*.png
+playground/sae_diff_results/
+playground/sae_diff_results_1b/

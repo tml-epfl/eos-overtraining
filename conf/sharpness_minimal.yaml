@@ -1,0 +1,16 @@
+noise_eps: 1e-5
+n_trials: 10
+seed: 0
+
+base_repo: null
+revision: main
+
+dataset:
+    name: NeelNanda/pile-10k
+    num_samples: 1024
+    batch_size: 8
+    max_length: 512
+    split: train
+
+wandb_name: null
+use_wandb: true

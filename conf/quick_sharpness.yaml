@@ -1,0 +1,33 @@
+results_dir: ./
+device: null
+
+toy: false
+
+noise_eps: 0.001
+n_trials: 10
+seed: 0
+ignore_prefix: 0    # if we use label masking, this is the idx of the first token in the label that matters
+                    # where labels are already shifted
+
+compute_eigenvalues: false
+compute_permutations: true
+
+model:
+    base_repo: EleutherAI/pythia-
+    size: 14m
+    cache_dir: null
+    step: 0
+    bf16: false
+
+dataset:
+    name: NeelNanda/pile-10k
+    num_samples: 1024
+    batch_size: 8
+    max_length: 1024
+    split: train
+
+wandb_name: null
+
+# needed just to load the correct model
+decay_steps: null
+learning_rate: null

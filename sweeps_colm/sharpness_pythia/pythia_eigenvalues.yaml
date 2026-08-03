@@ -1,0 +1,24 @@
+method: grid
+program: quick_sharpness_exp.py
+parameters:
+    model.size:
+        value: 14m
+    model.step:
+        values: [0, 1000, 2000, 5000, 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 110000, 120000, 130000, 140000, 143000]
+    noise_eps:
+        value: 1e-5
+    compute_eigenvalues:
+        value: true
+    dataset.num_samples:
+        value: 128
+    dataset.batch_size:
+        value: 8
+
+project: eos-overtraining
+name: shapness-estimation-eigenvalues-pythia-14m
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}

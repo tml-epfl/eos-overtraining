@@ -1,0 +1,52 @@
+# Model configuration
+base_repo: null
+revision: main
+
+
+# Dataset
+dataset: hh
+
+# Training configuration
+max_length: 512
+num_training_steps: 500
+output_dir: null
+batch_size: 16
+gradient_accumulation_steps: 16
+learning_rate: 5e-5
+weight_decay: 0.0
+adam_beta1: 0.9
+adam_beta2: 0.999
+max_grad_norm: 1.0
+save_steps: null
+eval_steps: null
+
+# Task-gradient alignment is measured only for the tasks listed here; an empty list
+# disables it. Examples come from data/eval_examples_5shot_reformatted.json, which ships
+# with the repo: 5-shot requests extracted from lm-evaluation-harness for each task.
+grad_alignment_task_names: [arc_easy, arc_challenge, piqa, hellaswag, winogrande, sciq]
+grad_alignment_n_batches: 16
+grad_alignment_batch_size: 4
+grad_alignment_fake_n_points: 10
+grad_alignment_fake_lr: ${learning_rate}
+grad_alignment_check_diff: false
+
+repr_diff_layers: []
+repr_diff_k_pca: 32
+repr_diff_batch_size: 32
+repr_diff_n_batches: 4
+
+
+# Learning rate scheduler
+warmup_steps: 20
+scheduler_num_training_steps: ${num_training_steps}
+
+# Logging and saving
+logging_steps: 1
+save_in_the_end: false
+
+# Random seed
+seed: 0
+
+# Wandb
+use_wandb: true
+wandb_name: null

@@ -1,0 +1,35 @@
+method: grid
+program: train_llm_minimal_1gpu_w_sae.py
+parameters:
+    dataset:
+        values: [hh, tulu]
+    base_repo:
+        values: 
+          - google/gemma-3-1b-pt
+    eval_steps:
+        value: 500
+    learning_rate:
+        values: [1e-6, 5e-6, 1e-5, 5e-5, 1e-4]
+    num_training_steps:
+        value: 40000
+    save_in_the_end:
+        value: false
+    output_dir:
+        value: .
+    scheduler_type:
+        value: constant_with_warmup
+    early_stopping_patience:
+        value: 3
+    batch_size:
+        value: 8
+    gradient_accumulation_steps:
+        value: 32
+
+project: eos-overtraining
+name: constant-lr-with-warmup-gemma-w-saes
+
+command:
+    - ${env}
+    - python
+    - ${program}
+    - ${args_no_hyphens}
